@@ -1,0 +1,313 @@
+{
+  "paths": [
+    {
+      "id": "beginnings",
+      "name": "Path of Beginnings",
+      "arabicName": "البِداية",
+      "tagline": "Start here. Seven short steps to meet the Qur'an for the first time.",
+      "badge": "The First Light",
+      "color": "#0d9488",
+      "steps": [
+        {
+          "id": "beginnings-1",
+          "title": "The Opening",
+          "intro": "Al-Fātiḥa — \"The Opening\" — is the first chapter of the Qur'an and the essence of everything that follows: praise, mercy, and a plea for guidance, in seven verses. Muslims recite it in every unit of every prayer, at least seventeen times a day. If the Qur'an is a journey, this is the map folded into your pocket.",
+          "refs": [{ "surah": 1, "from": 1, "to": 7 }],
+          "reflection": "Which of these seven verses feels most like something you would want to say to God yourself?"
+        },
+        {
+          "id": "beginnings-2",
+          "title": "Pure Oneness",
+          "intro": "Al-Ikhlāṣ answers humanity's oldest question — who is God? — in four verses: One, Eternal, beyond parents and children, beyond all comparison. The Prophet ﷺ described this small surah as equal to a third of the Qur'an, because a third of the Qur'an's message is simply this.",
+          "refs": [{ "surah": 112, "from": 1, "to": 4 }],
+          "reflection": "What would change in your day if nothing else deserved your ultimate hope, or your ultimate fear?"
+        },
+        {
+          "id": "beginnings-3",
+          "title": "Seeking Shelter",
+          "intro": "The Qur'an ends with two surahs of refuge, recited for protection morning and night: Al-Falaq shelters you from harm in the world outside, and An-Nās from the whispering inside your own chest. Together they teach the first instinct of a believer — when afraid, run toward God, not away.",
+          "refs": [{ "surah": 113, "from": 1, "to": 5 }, { "surah": 114, "from": 1, "to": 6 }],
+          "reflection": "What do you currently run to when you feel afraid — and has it ever failed you?"
+        },
+        {
+          "id": "beginnings-4",
+          "title": "The Greatest Verse",
+          "intro": "Āyat al-Kursī — the Verse of the Throne — was described by the Prophet ﷺ as the greatest verse in the Qur'an. One single verse holds it all: the living God who never tires and never sleeps, whose knowledge surrounds everything, and whose care holds the heavens and the earth without effort.",
+          "refs": [{ "surah": 2, "from": 255, "to": 255 }],
+          "reflection": "\"Neither drowsiness overtakes Him nor sleep.\" What worry are you carrying that you could hand over to the One who never stops watching?"
+        },
+        {
+          "id": "beginnings-5",
+          "title": "The Most Beautiful Names",
+          "intro": "You cannot love someone you do not know. These verses introduce Allah by His own names — the Merciful, the Peace, the Protector, the Shaper of all things — and then add the sentence that guards against every false image: \"There is nothing like Him.\"",
+          "refs": [{ "surah": 59, "from": 22, "to": 24 }, { "surah": 42, "from": 11, "to": 11 }],
+          "reflection": "Which of these names of Allah do you most need in your life right now — and why that one?"
+        },
+        {
+          "id": "beginnings-6",
+          "title": "Never Despair",
+          "intro": "Perhaps the most tender verse in the Qur'an is addressed to those who have wronged themselves the most: do not despair of Allah's mercy. He is near — nearer, He says, than your own jugular vein — and He answers whoever calls. No intermediary, no appointment, no past too heavy.",
+          "refs": [{ "surah": 39, "from": 53, "to": 53 }, { "surah": 2, "from": 186, "to": 186 }, { "surah": 50, "from": 16, "to": 16 }],
+          "reflection": "What have you been carrying around, quietly assuming it was unforgivable?"
+        },
+        {
+          "id": "beginnings-7",
+          "title": "With Hardship, Ease",
+          "intro": "This whole surah was sent to console the Prophet ﷺ in a season of exhaustion and grief. Its center is repeated twice so it cannot be missed: with hardship comes ease — not after it, with it, hidden inside the same moment. It ends with the cure: when one task empties you, stand up for the next, and turn your longing to your Lord.",
+          "refs": [{ "surah": 94, "from": 1, "to": 8 }],
+          "reflection": "Look back at your hardest season. Where, in hindsight, was the ease hidden inside it?"
+        }
+      ]
+    },
+    {
+      "id": "stories",
+      "name": "Path of Stories",
+      "arabicName": "القَصَص",
+      "tagline": "The Qur'an teaches through lives, not lectures. Walk with the prophets.",
+      "badge": "Keeper of Stories",
+      "color": "#b45309",
+      "steps": [
+        {
+          "id": "stories-1",
+          "title": "Ibrahim Searches for God",
+          "intro": "Before he was a prophet, Ibrāhīm was a young man looking honestly at the sky. He watched a star set, then the moon, then the sun — and refused to worship anything that disappears. His search ends not in a philosophy but in a surrender: I turn my face to the One who created all of this.",
+          "refs": [{ "surah": 6, "from": 74, "to": 79 }],
+          "reflection": "Ibrahim reasoned his way to God by watching the world closely. What in the world around you points beyond itself?"
+        },
+        {
+          "id": "stories-2",
+          "title": "Yusuf: The Dream and the Well",
+          "intro": "The Qur'an calls Surah Yūsuf \"the best of stories.\" It opens with a boy's dream and his brothers' jealousy — betrayal inside a family, the hardest kind. Notice the father Ya'qūb's response when he is handed a lie about his son: not rage, not collapse, but \"beautiful patience,\" and help sought from Allah alone.",
+          "refs": [{ "surah": 12, "from": 3, "to": 18 }],
+          "reflection": "Ya'qub named his response 'beautiful patience.' What makes patience beautiful rather than merely bitter?"
+        },
+        {
+          "id": "stories-3",
+          "title": "Yusuf: The Prison Years",
+          "intro": "Sold as a slave, tempted, then imprisoned for a crime he refused to commit — Yūsuf's life keeps collapsing precisely because he keeps doing the right thing. Watch what he does inside the prison: he serves the people around him, and gently teaches them about the One God, turning a dungeon into a classroom.",
+          "refs": [{ "surah": 12, "from": 33, "to": 42 }],
+          "reflection": "Yusuf chose prison over sin, then used the prison to serve others. How do you respond when doing right costs you something real?"
+        },
+        {
+          "id": "stories-4",
+          "title": "Yusuf: No Blame Upon You",
+          "intro": "The story's ending is one of the great scenes of world literature: Yūsuf, now in power, stands before the brothers who threw him in a well — and says, \"No blame upon you today.\" Then he re-reads his whole broken life and finds gentleness in every chapter of it: \"My Lord is subtle in what He wills.\"",
+          "refs": [{ "surah": 12, "from": 87, "to": 101 }],
+          "reflection": "Yusuf had power and every reason for revenge, and chose mercy. Whose debt are you still holding onto?"
+        },
+        {
+          "id": "stories-5",
+          "title": "Musa at the Burning Bush",
+          "intro": "A shepherd sees a fire on the side of a mountain and walks toward it — into the single most direct conversation in the Qur'an: \"Indeed, I am Allah. There is no god but Me, so worship Me, and establish prayer for My remembrance.\" Mūsā, who fears he is not eloquent enough, is sent to confront the most powerful tyrant on earth.",
+          "refs": [{ "surah": 20, "from": 9, "to": 24 }],
+          "reflection": "Musa felt unequipped and afraid, and was sent anyway. What good work are you delaying because you feel not ready?"
+        },
+        {
+          "id": "stories-6",
+          "title": "The Sea Splits",
+          "intro": "Trapped between Pharaoh's army and the sea, Mūsā's people cry \"We are surely overtaken!\" His answer is four words of pure certainty: \"No — my Lord is with me; He will guide me.\" Only after that certainty does the command come to strike the sea.",
+          "refs": [{ "surah": 26, "from": 52, "to": 68 }],
+          "reflection": "What does certainty look like when there is no visible way out — and have you ever been shown a path through the sea?"
+        },
+        {
+          "id": "stories-7",
+          "title": "Maryam and the Miracle",
+          "intro": "Maryam faces the hardest moment of her life utterly alone: labor pains at the trunk of a palm tree, and a scandal waiting at home. She even says, \"I wish I had died before this.\" Heaven's answer is intimate and practical — do not grieve; there is a stream at your feet; shake the tree and eat. God's care arrives in dates and water.",
+          "refs": [{ "surah": 19, "from": 16, "to": 34 }],
+          "reflection": "Maryam was told 'do not grieve' and shown provision already placed beneath her. What provision might already be at your feet, unnoticed?"
+        },
+        {
+          "id": "stories-8",
+          "title": "Yunus in the Darkness",
+          "intro": "Yūnus left his mission in anger and ended up in three layers of darkness — night, sea, and the belly of the whale. His prayer from inside is only ten words, and it contains no excuses: \"There is no god but You; glory be to You; I was indeed among the wrongdoers.\" The Qur'an adds a promise: this is how We save the believers.",
+          "refs": [{ "surah": 21, "from": 87, "to": 88 }, { "surah": 37, "from": 139, "to": 146 }],
+          "reflection": "Yunus's prayer admits fault with no excuses attached. If you prayed your own three-darknesses prayer tonight, what would it say?"
+        },
+        {
+          "id": "stories-9",
+          "title": "The Youth of the Cave",
+          "intro": "A handful of young people in a hostile city choose God over everything familiar, and flee to a cave with nothing but a prayer: \"Our Lord, grant us mercy from Yourself.\" The Qur'an tells us what it says about them in heaven: \"We increased them in guidance, and We bound their hearts firm.\"",
+          "refs": [{ "surah": 18, "from": 9, "to": 16 }],
+          "reflection": "The youths gave up everything familiar to keep their faith. Which familiar comfort most competes with your convictions?"
+        }
+      ]
+    },
+    {
+      "id": "heart",
+      "name": "Path of the Heart",
+      "arabicName": "تَزكِيَة",
+      "tagline": "Patience, gratitude, trust, repentance — the inner life of a believer.",
+      "badge": "The Polished Heart",
+      "color": "#be123c",
+      "steps": [
+        {
+          "id": "heart-1",
+          "title": "Patience and Prayer",
+          "intro": "When life takes something from you, the Qur'an does not pretend it doesn't hurt. It promises testing openly — fear, hunger, loss — and then hands you the two tools that survive every storm: patience and prayer. And to those who respond to loss with \"we belong to Allah and to Him we return,\" it promises something startling: blessings, mercy, and guidance.",
+          "refs": [{ "surah": 2, "from": 153, "to": 157 }],
+          "reflection": "'Indeed we belong to Allah, and to Him we return.' How does remembering who owns a thing change how you grieve losing it?"
+        },
+        {
+          "id": "heart-2",
+          "title": "Gratitude Multiplies",
+          "intro": "Allah makes gratitude a law of increase: \"If you are grateful, I will surely give you more.\" And then, in Surah Ar-Raḥmān, He walks through His gifts one by one — the sun, the fruit, the grain, the two seas — asking again and again the question that echoes through the whole surah: which of your Lord's favors will you deny?",
+          "refs": [{ "surah": 14, "from": 7, "to": 7 }, { "surah": 16, "from": 18, "to": 18 }, { "surah": 55, "from": 1, "to": 13 }],
+          "reflection": "Name three specific things from today that you would desperately miss tomorrow. Have you ever said thank you for them?"
+        },
+        {
+          "id": "heart-3",
+          "title": "He Is Enough",
+          "intro": "Tawakkul — trust in Allah — is not passivity; the Qur'an pairs it with consulting others and making decisions. But once you have done your part, the promise is total: \"Whoever relies upon Allah — He is sufficient for him,\" and He provides from directions you never planned for.",
+          "refs": [{ "surah": 65, "from": 2, "to": 3 }, { "surah": 3, "from": 159, "to": 160 }],
+          "reflection": "In your own life, where does honest effort end and trust begin? Which of the two are you neglecting?"
+        },
+        {
+          "id": "heart-4",
+          "title": "Hearts Find Rest",
+          "intro": "The Qur'an's diagnosis of anxiety is one verse long: hearts were built to rest on the remembrance of Allah, and nothing else fits the socket. The address to the \"tranquil soul\" at the end of Surah Al-Fajr is read at gravesides, but it describes a peace that begins long before death.",
+          "refs": [{ "surah": 13, "from": 28, "to": 28 }, { "surah": 89, "from": 27, "to": 30 }, { "surah": 94, "from": 5, "to": 6 }],
+          "reflection": "When was your heart last truly quiet — and what were you doing in that moment?"
+        },
+        {
+          "id": "heart-5",
+          "title": "The Door That Never Closes",
+          "intro": "Notice how Allah addresses the people furthest from Him: not \"O sinners\" but \"O My servants who have transgressed against themselves.\" Still His. Still invited. The verses about the God-conscious in Āl-'Imrān are just as striking — they are not people who never fall, but people who remember Allah when they fall, and refuse to persist.",
+          "refs": [{ "surah": 39, "from": 53, "to": 55 }, { "surah": 3, "from": 135, "to": 136 }],
+          "reflection": "Allah speaks to those who slipped with tenderness, not disgust. Do you talk to yourself the way He talks to you?"
+        },
+        {
+          "id": "heart-6",
+          "title": "A Sound Heart",
+          "intro": "Ibrāhīm, praying about the Day of Judgment, defines what actually survives the journey: \"the Day when neither wealth nor children will benefit — only the one who comes to Allah with a sound heart.\" And Surah Ash-Shams swears eight oaths — by the sun, the moon, the soul itself — to deliver one sentence: the one who purifies his soul succeeds.",
+          "refs": [{ "surah": 26, "from": 88, "to": 89 }, { "surah": 91, "from": 1, "to": 10 }],
+          "reflection": "If only the heart survives the journey, what are you currently feeding yours?"
+        },
+        {
+          "id": "heart-7",
+          "title": "Remember Me, I Remember You",
+          "intro": "The path of the heart ends where it began: remembrance. But look at the direction of the promise — \"Remember Me, and I will remember you.\" The Creator of the universe commits to thinking of you, by name, in return for your attention. He and His angels send blessings on the believers, \"to bring you out of darkness into light.\"",
+          "refs": [{ "surah": 2, "from": 152, "to": 152 }, { "surah": 33, "from": 41, "to": 44 }],
+          "reflection": "What small, daily anchor of remembrance could you actually keep — starting today, not someday?"
+        }
+      ]
+    },
+    {
+      "id": "character",
+      "name": "Path of Character",
+      "arabicName": "الأَخلاق",
+      "tagline": "How to treat parents, strangers, enemies, and your own tongue.",
+      "badge": "Servant of the Merciful",
+      "color": "#4d7c0f",
+      "steps": [
+        {
+          "id": "character-1",
+          "title": "Luqman Advises His Son",
+          "intro": "Luqmān was not a prophet — he was a wise father. The Qur'an preserves his private advice to his son as a curriculum for life: gratitude, worship of God alone, kindness to parents, awareness that nothing is hidden, prayer, patience, humility in your walk, and softness in your voice. Ten counsels, one short passage.",
+          "refs": [{ "surah": 31, "from": 12, "to": 19 }],
+          "reflection": "Which one of Luqman's counsels, lived for a single month, would most change your relationships?"
+        },
+        {
+          "id": "character-2",
+          "title": "Your Parents",
+          "intro": "In the same breath as worshipping Him alone, Allah commands excellence to parents — and then legislates for their old age specifically: do not say to them even \"uff,\" the smallest sound of irritation. Instead, \"lower to them the wing of humility,\" and pray for them the way they cared for you when you were small.",
+          "refs": [{ "surah": 17, "from": 23, "to": 24 }, { "surah": 46, "from": 15, "to": 15 }],
+          "reflection": "'Lower to them the wing of humility' — what would that look like, concretely, this week?"
+        },
+        {
+          "id": "character-3",
+          "title": "Justice, Even Against Yourself",
+          "intro": "The Qur'an demands a justice with no exemptions: stand firm for it \"even against yourselves, or your parents and relatives, whether rich or poor.\" And in Al-Mā'idah it closes the last loophole — do not let hatred of a people make you unjust to them. Justice toward those you dislike is the actual test.",
+          "refs": [{ "surah": 4, "from": 135, "to": 135 }, { "surah": 5, "from": 8, "to": 8 }],
+          "reflection": "When did loyalty — to family, to your group, to yourself — last tempt you away from simple fairness?"
+        },
+        {
+          "id": "character-4",
+          "title": "The Weight of Words",
+          "intro": "Surah Al-Ḥujurāt builds a whole ethics of speech: no mockery, no insulting nicknames, no suspicion, no spying — and for backbiting, an image designed to never leave you: would you eat the flesh of your dead brother? Then the positive command that covers everything: tell My servants to say that which is best.",
+          "refs": [{ "surah": 49, "from": 11, "to": 12 }, { "surah": 17, "from": 53, "to": 53 }],
+          "reflection": "Which conversation of yours from this week would fail the dead brother's test?"
+        },
+        {
+          "id": "character-5",
+          "title": "Give Without Wounding",
+          "intro": "The Qur'an prices generosity like a harvest: one grain becoming seven hundred. But it also protects the dignity of the receiver with a rule the modern world forgot — a kind word is better than charity followed by injury. Giving that humiliates is not giving.",
+          "refs": [{ "surah": 2, "from": 261, "to": 265 }],
+          "reflection": "What do you own that would honestly do more good in someone else's hands?"
+        },
+        {
+          "id": "character-6",
+          "title": "Servants of the Most Merciful",
+          "intro": "The final verses of Surah Al-Furqān paint the Qur'an's full portrait of its ideal person, the 'ibād ar-Raḥmān: they walk on the earth gently; when the ignorant provoke them, they answer \"peace\"; they spend the night before their Lord; they are neither wasteful nor stingy; and they pray to be an example for others.",
+          "refs": [{ "surah": 25, "from": 63, "to": 76 }],
+          "reflection": "'When the ignorant address them, they say: Peace.' What provocation in your life is inviting you to walk past it?"
+        },
+        {
+          "id": "character-7",
+          "title": "Repel Evil with What Is Better",
+          "intro": "This may be the Qur'an's most audacious social teaching: respond to evil with what is better, and watch your enemy become \"a devoted friend.\" It admits this is hard — \"none is granted it except those who are patient.\" Paradise, meanwhile, is described as belonging to those who restrain anger and pardon people.",
+          "refs": [{ "surah": 41, "from": 33, "to": 36 }, { "surah": 3, "from": 133, "to": 134 }],
+          "reflection": "Who in your life might become 'a devoted friend' if you answered their worst with your best?"
+        }
+      ]
+    },
+    {
+      "id": "questions",
+      "name": "Path of Big Questions",
+      "arabicName": "الفِكر",
+      "tagline": "Why do I exist? What is this universe? What happens when I die?",
+      "badge": "The Seeker",
+      "color": "#6d28d9",
+      "steps": [
+        {
+          "id": "questions-1",
+          "title": "Why Do I Exist?",
+          "intro": "The Qur'an answers the question of purpose in one verse: \"I did not create jinn and mankind except to worship Me\" — worship meaning not ritual alone, but a whole life oriented toward its Maker. Surah Al-Mulk reframes existence itself: life and death were created \"to test which of you is best in deed.\" Not most in deed — best.",
+          "refs": [{ "surah": 51, "from": 56, "to": 58 }, { "surah": 67, "from": 1, "to": 2 }],
+          "reflection": "If life is a test of who is *best* in deed, what is today's exam question for you?"
+        },
+        {
+          "id": "questions-2",
+          "title": "One Universe, Stitched Together",
+          "intro": "Fourteen centuries ago, the Qur'an addressed those who deny: did they not see that the heavens and the earth were one joined entity, and We split them apart — and We made from water every living thing? It speaks of the sky as something being expanded, and of everything created in pairs. It keeps daring its reader: will you not then believe?",
+          "refs": [{ "surah": 21, "from": 30, "to": 33 }, { "surah": 51, "from": 47, "to": 49 }],
+          "reflection": "The Qur'an keeps pointing at the sky and saying 'look.' When did you last actually look?"
+        },
+        {
+          "id": "questions-3",
+          "title": "His Signs Around You",
+          "intro": "Surah Ar-Rūm lists the āyāt — the signs — hiding in plain sight: that you were made from dust and now walk around; the love and mercy placed between spouses; the diversity of your languages and colors; your sleep; the lightning that carries both fear and hope; the dead earth that rains bring back to life.",
+          "refs": [{ "surah": 30, "from": 20, "to": 27 }],
+          "reflection": "'He created for you mates... and placed between you affection and mercy.' Which everyday miracle have you filed under 'ordinary'?"
+        },
+        {
+          "id": "questions-4",
+          "title": "The Signs Within You",
+          "intro": "The Qur'an traces your own origin story: a drop, then a clinging form, then flesh, then bones clothed with muscle, then \"another creation\" — the moment you became you. You were assembled in three layers of darkness, without your consent or effort. And it promises: We will show them Our signs in the horizons and within themselves.",
+          "refs": [{ "surah": 23, "from": 12, "to": 16 }, { "surah": 41, "from": 53, "to": 53 }],
+          "reflection": "You were built, stage by stage, before you could ask for any of it. What does that say about who you belong to?"
+        },
+        {
+          "id": "questions-5",
+          "title": "Death Is Not the End",
+          "intro": "\"Every soul will taste death\" — the Qur'an states it without softening, then calls this world \"the enjoyment of delusion.\" To the man who held up a decayed bone and asked who could possibly revive it, the answer is almost gentle: He who made it the first time. Creation happened once already; the harder step is behind you.",
+          "refs": [{ "surah": 3, "from": 185, "to": 185 }, { "surah": 36, "from": 77, "to": 83 }],
+          "reflection": "What are you investing your one life in that death cannot repossess?"
+        },
+        {
+          "id": "questions-6",
+          "title": "The Day Everything Speaks",
+          "intro": "Two of the Qur'an's most vivid short surahs describe the Day of Reckoning: the earth convulsing and telling its stories, people emerging in scattered groups to be shown their deeds, and the scale that weighs everything. The unit of accounting is an atom's weight — no good too small to appear, no wrong too small to matter.",
+          "refs": [{ "surah": 99, "from": 1, "to": 8 }, { "surah": 101, "from": 1, "to": 11 }],
+          "reflection": "An atom's weight of good will be seen. What tiny good have you been dismissing as too small to matter?"
+        },
+        {
+          "id": "questions-7",
+          "title": "Your Choice, Your Burden",
+          "intro": "The Qur'an's picture of human freedom is precise: you were shown the way — \"whether grateful or ungrateful\" — and truth is offered, never forced: \"whoever wills, let him believe.\" But the freedom is matched with mercy in the Qur'an's closing verse of Al-Baqarah: Allah does not burden any soul beyond what it can carry.",
+          "refs": [{ "surah": 76, "from": 2, "to": 3 }, { "surah": 18, "from": 29, "to": 29 }, { "surah": 2, "from": 286, "to": 286 }],
+          "reflection": "You were shown the way and left free to walk it. What choice have you been avoiding making?"
+        }
+      ]
+    }
+  ]
+}

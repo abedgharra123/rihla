@@ -1,0 +1,4 @@
+node_modules/
+dist/
+# Downloaded scripture data — regenerate with: npm run data:download
+public/data/

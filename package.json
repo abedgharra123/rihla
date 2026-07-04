@@ -1,0 +1,26 @@
+{
+  "name": "rihla",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Rihla — A guided journey through the Qur'an",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "data:download": "node scripts/download-quran.mjs",
+    "data:validate": "node scripts/validate-quran.mjs"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.0.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.5.3",
+    "vite": "^5.4.0"
+  }
+}
