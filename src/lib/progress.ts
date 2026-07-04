@@ -1,4 +1,5 @@
 import type { JourneyPath } from '../data/journey';
+import type { Strings } from '../i18n/strings';
 
 export interface Progress {
   steps: Record<string, string>; // stepId -> ISO date completed
@@ -78,29 +79,29 @@ export interface Badge {
   earned: boolean;
 }
 
-export function computeBadges(p: Progress, paths: JourneyPath[]): Badge[] {
+export function computeBadges(p: Progress, paths: JourneyPath[], t: Strings, khatmaBadge: string): Badge[] {
   const pathDone = (path: JourneyPath) => path.steps.every((s) => Boolean(p.steps[s.id]));
   const badges: Badge[] = [
     {
       id: 'first-step',
-      name: 'First Light',
-      hint: 'Complete your first step',
+      name: t.badges.firstLight,
+      hint: t.badges.firstLightHint,
       earned: Object.keys(p.steps).length > 0,
     },
   ];
   for (const path of paths) {
-    badges.push({ id: path.id, name: path.badge, hint: `Complete the ${path.name}`, earned: pathDone(path) });
+    badges.push({ id: path.id, name: path.badge, hint: t.badges.pathHint(path.name), earned: pathDone(path) });
   }
   badges.push({
     id: 'companion',
-    name: "Companion of the Qur'an",
-    hint: 'Complete all five guided paths',
+    name: t.badges.companion,
+    hint: t.badges.companionHint,
     earned: paths.every(pathDone),
   });
   badges.push({
     id: 'khatma',
-    name: 'Al-Khatma',
-    hint: "Read all 30 juz' of the Qur'an",
+    name: khatmaBadge,
+    hint: t.badges.khatmaHint,
     earned: Object.keys(p.juz).length === 30,
   });
   return badges;

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useHash, parseRoute } from './lib/router';
 import { loadQuran, LANGUAGES, type Surah } from './lib/quran';
 import { AppContext } from './lib/context';
+import { STRINGS, type UiLang } from './i18n/strings';
 import Home from './pages/Home';
 import PathPage from './pages/PathPage';
 import StepPage from './pages/StepPage';
@@ -9,11 +10,18 @@ import ReaderPage from './pages/ReaderPage';
 import SurahPage from './pages/SurahPage';
 import AboutPage from './pages/AboutPage';
 
+function detectUiLang(): UiLang {
+  const saved = localStorage.getItem('rihla.uiLang');
+  if (saved === 'en' || saved === 'ar') return saved;
+  return navigator.language.toLowerCase().startsWith('ar') ? 'ar' : 'en';
+}
+
 export default function App() {
   const [lang, setLangState] = useState(() => {
     const saved = localStorage.getItem('rihla.lang');
     return saved && LANGUAGES.some((l) => l.code === saved) ? saved : 'en';
   });
+  const [uiLang, setUiLangState] = useState<UiLang>(detectUiLang);
   const [quran, setQuran] = useState<Surah[] | null>(null);
   const [loadError, setLoadError] = useState('');
   const [showTranslit, setShowTranslitState] = useState(
@@ -25,10 +33,18 @@ export default function App() {
       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
   );
 
+  const t = STRINGS[uiLang];
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem('rihla.theme', theme);
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = uiLang;
+    document.documentElement.dir = uiLang === 'ar' ? 'rtl' : 'ltr';
+    localStorage.setItem('rihla.uiLang', uiLang);
+  }, [uiLang]);
 
   useEffect(() => {
     let alive = true;
@@ -36,11 +52,11 @@ export default function App() {
     setLoadError('');
     loadQuran(lang)
       .then((q) => alive && setQuran(q))
-      .catch(() => alive && setLoadError("Could not load the Qur'an data. Please check your connection and reload."));
+      .catch(() => alive && setLoadError(t.loadError));
     return () => {
       alive = false;
     };
-  }, [lang]);
+  }, [lang, t.loadError]);
 
   const setLang = (l: string) => {
     localStorage.setItem('rihla.lang', l);
@@ -50,6 +66,7 @@ export default function App() {
     localStorage.setItem('rihla.translit', v ? '1' : '0');
     setShowTranslitState(v);
   };
+  const setUiLang = (l: UiLang) => setUiLangState(l);
 
   const hash = useHash();
   const { segments, query } = parseRoute(hash);
@@ -61,8 +78,8 @@ export default function App() {
   }, [routeKey]);
 
   const ctx = useMemo(
-    () => ({ lang, setLang, quran, loadError, showTranslit, setShowTranslit }),
-    [lang, quran, loadError, showTranslit],
+    () => ({ lang, setLang, quran, loadError, showTranslit, setShowTranslit, uiLang, setUiLang, t }),
+    [lang, quran, loadError, showTranslit, uiLang, t],
   );
 
   let page;
@@ -94,22 +111,30 @@ export default function App() {
         </a>
         <nav className="topnav">
           <a href="#/" className={active === 'home' ? 'active' : ''}>
-            Journey
+            {t.nav.journey}
           </a>
           <a href="#/reader" className={active === 'reader' ? 'active' : ''}>
-            Reader
+            {t.nav.reader}
           </a>
           <a href="#/about" className={active === 'about' ? 'active' : ''}>
-            About
+            {t.nav.about}
           </a>
         </nav>
         <div className="controls">
+          <div className="ui-lang-toggle" role="group" aria-label={t.controls.uiLangAria}>
+            <button className={uiLang === 'en' ? 'on' : ''} onClick={() => setUiLang('en')}>
+              EN
+            </button>
+            <button className={uiLang === 'ar' ? 'on' : ''} onClick={() => setUiLang('ar')}>
+              ع
+            </button>
+          </div>
           <select
             className="lang-select"
             value={lang}
             onChange={(e) => setLang(e.target.value)}
-            aria-label="Translation language"
-            title="Translation language"
+            aria-label={t.controls.translationLangLabel}
+            title={t.controls.translationLangLabel}
           >
             {LANGUAGES.map((l) => (
               <option key={l.code} value={l.code}>
@@ -120,16 +145,16 @@ export default function App() {
           <button
             className={'icon-btn' + (showTranslit ? ' on' : '')}
             onClick={() => setShowTranslit(!showTranslit)}
-            title={showTranslit ? 'Hide transliteration' : 'Show transliteration'}
-            aria-label="Toggle transliteration"
+            title={showTranslit ? t.controls.translitOn : t.controls.translitOff}
+            aria-label={t.controls.translitAria}
           >
             Aa
           </button>
           <button
             className="icon-btn"
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            aria-label="Toggle theme"
+            title={theme === 'dark' ? t.controls.themeToLight : t.controls.themeToDark}
+            aria-label={t.controls.themeAria}
           >
             {theme === 'dark' ? '☀' : '☾'}
           </button>
@@ -137,8 +162,7 @@ export default function App() {
       </header>
       <main>{page}</main>
       <footer className="footer">
-        Qur'an text: Tanzil.net · Recitation: Mishary Alafasy via EveryAyah.com ·{' '}
-        <a href="#/about">Sources &amp; authenticity</a>
+        {t.footer} <a href="#/about">{t.sourcesLink}</a>
       </footer>
     </AppContext.Provider>
   );

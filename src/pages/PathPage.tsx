@@ -1,23 +1,25 @@
 import { useState } from 'react';
-import { paths, juzList, KHATMA, refLabel } from '../data/journey';
+import { localizePaths, juzList, KHATMA, refLabel, type JourneyPath } from '../data/journey';
 import { loadProgress, toggleJuz } from '../lib/progress';
 import { useApp } from '../lib/context';
 
 export default function PathPage({ pathId }: { pathId: string }) {
+  const { uiLang } = useApp();
   if (pathId === 'khatma') return <KhatmaPage />;
-  const path = paths.find((p) => p.id === pathId);
+  const path = localizePaths(uiLang).find((p) => p.id === pathId);
   if (!path) return <NotFound />;
   return <CuratedPath path={path} />;
 }
 
-function CuratedPath({ path }: { path: (typeof paths)[number] }) {
+function CuratedPath({ path }: { path: JourneyPath }) {
+  const { t } = useApp();
   const [progress] = useState(loadProgress);
   const done = path.steps.filter((s) => progress.steps[s.id]).length;
 
   return (
     <div className="page" style={{ ['--accent' as string]: path.color }}>
       <a className="crumb" href="#/">
-        ← All paths
+        {t.path.allPaths}
       </a>
       <header className="path-header">
         <div className="path-header-ar" lang="ar">
@@ -29,13 +31,9 @@ function CuratedPath({ path }: { path: (typeof paths)[number] }) {
           <div className="progress-bar">
             <div className="progress-fill" style={{ width: `${(done / path.steps.length) * 100}%` }} />
           </div>
-          <span className="progress-text">
-            {done}/{path.steps.length} steps
-          </span>
+          <span className="progress-text">{t.path.steps(done, path.steps.length)}</span>
         </div>
-        {done === path.steps.length && (
-          <div className="badge-earned">✦ Badge earned: {path.badge}</div>
-        )}
+        {done === path.steps.length && <div className="badge-earned">{t.path.badgeEarned(path.badge)}</div>}
       </header>
 
       <ol className="step-list">
@@ -49,7 +47,7 @@ function CuratedPath({ path }: { path: (typeof paths)[number] }) {
                   <span className="step-title">{step.title}</span>
                   <span className="step-refs">{step.refs.map(refLabel).join(' · ')}</span>
                 </span>
-                <span className="step-chevron">→</span>
+                <span className="step-chevron">{t.path.stepChevron}</span>
               </a>
             </li>
           );
@@ -60,7 +58,7 @@ function CuratedPath({ path }: { path: (typeof paths)[number] }) {
 }
 
 function KhatmaPage() {
-  const { quran } = useApp();
+  const { quran, t } = useApp();
   const [progress, setProgress] = useState(loadProgress);
   const done = Object.keys(progress.juz).length;
 
@@ -69,26 +67,21 @@ function KhatmaPage() {
   return (
     <div className="page" style={{ ['--accent' as string]: KHATMA.color }}>
       <a className="crumb" href="#/">
-        ← All paths
+        {t.path.allPaths}
       </a>
       <header className="path-header">
         <div className="path-header-ar" lang="ar">
           {KHATMA.arabicName}
         </div>
-        <h1>{KHATMA.name}</h1>
-        <p>
-          For over fourteen centuries, Muslims have read the Qur'an in thirty portions — one juz'
-          each day of a month. Read each portion in the Reader at your own pace, then mark it here.
-          There is no deadline; the Prophet ﷺ taught that the most beloved deeds are the most
-          consistent, even if small.
-        </p>
+        <h1>{t.khatma.name}</h1>
+        <p>{t.path.khatmaIntro}</p>
         <div className="progress-row">
           <div className="progress-bar">
             <div className="progress-fill" style={{ width: `${(done / 30) * 100}%` }} />
           </div>
-          <span className="progress-text">{done}/30 juz'</span>
+          <span className="progress-text">{t.path.juzProgress(done)}</span>
         </div>
-        {done === 30 && <div className="badge-earned">✦ Badge earned: {KHATMA.badge} — may it be blessed</div>}
+        {done === 30 && <div className="badge-earned">{t.path.khatmaBadgeEarned(t.khatma.badge)}</div>}
       </header>
 
       <ol className="step-list">
@@ -100,20 +93,20 @@ function KhatmaPage() {
                 <button
                   className="step-num juz-check"
                   onClick={() => setProgress(toggleJuz(j.n))}
-                  aria-label={complete ? `Mark juz' ${j.n} as unread` : `Mark juz' ${j.n} as read`}
-                  title={complete ? 'Mark as unread' : 'Mark as read'}
+                  aria-label={complete ? t.path.markUnreadAria(j.n) : t.path.markReadAria(j.n)}
+                  title={complete ? t.path.markUnread : t.path.markRead}
                 >
                   {complete ? '✓' : j.n}
                 </button>
                 <span className="step-info">
-                  <span className="step-title">Juz' {j.n}</span>
+                  <span className="step-title">{t.path.juzLabel(j.n)}</span>
                   <span className="step-refs">
                     {surahName(j.start.surah)} {j.start.surah}:{j.start.ayah} — {surahName(j.end.surah)}{' '}
                     {j.end.surah}:{j.end.ayah}
                   </span>
                 </span>
                 <a className="juz-read" href={`#/surah/${j.start.surah}?a=${j.start.ayah}`}>
-                  Read →
+                  {t.path.readLink}
                 </a>
               </div>
             </li>
@@ -125,10 +118,11 @@ function KhatmaPage() {
 }
 
 function NotFound() {
+  const { t } = useApp();
   return (
     <div className="page">
       <p>
-        This path does not exist. <a href="#/">Return to the journey.</a>
+        <a href="#/">{t.path.notFound}</a>
       </p>
     </div>
   );

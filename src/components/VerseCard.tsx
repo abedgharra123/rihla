@@ -16,7 +16,7 @@ export function verseTrack(surahId: number, verseId: number): Track {
 }
 
 export default function VerseCard({ surahId, verse, playing, onToggle, highlight }: Props) {
-  const { lang, showTranslit } = useApp();
+  const { lang, showTranslit, t } = useApp();
   const key = `${surahId}:${verse.id}`;
   const isPlaying = playing === key;
   return (
@@ -29,8 +29,8 @@ export default function VerseCard({ surahId, verse, playing, onToggle, highlight
         <button
           className="play-btn"
           onClick={() => onToggle(verseTrack(surahId, verse.id))}
-          aria-label={isPlaying ? 'Stop recitation' : 'Play recitation'}
-          title={isPlaying ? 'Stop recitation' : 'Play recitation'}
+          aria-label={isPlaying ? t.verse.stopAria : t.verse.playAria}
+          title={isPlaying ? t.verse.stopAria : t.verse.playAria}
         >
           {isPlaying ? '◼' : '▶'}
         </button>

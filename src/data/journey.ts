@@ -1,5 +1,6 @@
 import journeyRaw from './journey.json';
 import juzRaw from './juz.json';
+import journeyArRaw from './journey.ar.json';
 
 export interface VerseRef {
   surah: number;
@@ -48,6 +49,37 @@ export const KHATMA = {
 
 export function refLabel(ref: VerseRef): string {
   return ref.from === ref.to ? `${ref.surah}:${ref.from}` : `${ref.surah}:${ref.from}–${ref.to}`;
+}
+
+interface ArStepOverride {
+  title: string;
+  intro: string;
+  reflection: string;
+}
+interface ArPathOverride {
+  name: string;
+  tagline: string;
+  badge: string;
+  steps: Record<string, ArStepOverride>;
+}
+const journeyAr: Record<string, ArPathOverride> = journeyArRaw;
+
+export function localizePaths(uiLang: string): JourneyPath[] {
+  if (uiLang !== 'ar') return paths;
+  return paths.map((path) => {
+    const override = journeyAr[path.id];
+    if (!override) return path;
+    return {
+      ...path,
+      name: override.name,
+      tagline: override.tagline,
+      badge: override.badge,
+      steps: path.steps.map((step) => {
+        const stepOverride = override.steps[step.id];
+        return stepOverride ? { ...step, ...stepOverride } : step;
+      }),
+    };
+  });
 }
 
 export function firstIncompleteStep(path: JourneyPath, completed: Record<string, string>): number {

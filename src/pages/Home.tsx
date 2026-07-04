@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { paths, KHATMA, firstIncompleteStep } from '../data/journey';
+import { localizePaths, KHATMA, firstIncompleteStep } from '../data/journey';
 import { loadProgress, currentStreak, computeBadges } from '../lib/progress';
 import { useApp } from '../lib/context';
 
@@ -23,11 +23,13 @@ function dayOfYear(): number {
 }
 
 export default function Home() {
-  const { quran } = useApp();
+  const { quran, uiLang, t } = useApp();
   const [progress] = useState(loadProgress);
+  const paths = localizePaths(uiLang);
+  const khatmaText = t.khatma;
 
   const streak = currentStreak(progress);
-  const badges = computeBadges(progress, paths);
+  const badges = computeBadges(progress, paths, t, khatmaText.badge);
   const earned = badges.filter((b) => b.earned);
   const stepsDone = Object.keys(progress.steps).length;
   const totalSteps = paths.reduce((sum, p) => sum + p.steps.length, 0);
@@ -45,15 +47,12 @@ export default function Home() {
         <h1>
           Rihla <span className="hero-ar">رِحلة</span>
         </h1>
-        <p className="hero-sub">
-          A guided journey through the Qur'an — read, listen, and reflect, one small step at a
-          time. For anyone, anywhere, seeking closeness to Allah.
-        </p>
+        <p className="hero-sub">{t.home.heroSub}</p>
       </section>
 
       {dailyVerse && (
         <a className="daily card" href={`#/surah/${dailySurah}?a=${dailyAyah}`}>
-          <div className="daily-label">Verse of the day</div>
+          <div className="daily-label">{t.home.dailyLabel}</div>
           <p className="verse-ar" dir="rtl" lang="ar">
             {dailyVerse.text}
           </p>
@@ -70,21 +69,21 @@ export default function Home() {
       <section className="stats">
         <div className="stat card">
           <div className="stat-num">{streak}</div>
-          <div className="stat-label">day streak</div>
+          <div className="stat-label">{t.home.streakLabel}</div>
         </div>
         <div className="stat card">
           <div className="stat-num">
             {stepsDone}
             <span className="stat-of">/{totalSteps}</span>
           </div>
-          <div className="stat-label">steps completed</div>
+          <div className="stat-label">{t.home.stepsLabel}</div>
         </div>
         <div className="stat card">
           <div className="stat-num">
             {juzDone}
             <span className="stat-of">/30</span>
           </div>
-          <div className="stat-label">juz' read</div>
+          <div className="stat-label">{t.home.juzLabel}</div>
         </div>
       </section>
 
@@ -99,11 +98,8 @@ export default function Home() {
       )}
 
       <section className="paths">
-        <h2>The Six Paths</h2>
-        <p className="section-sub">
-          Follow them in order, or begin wherever your heart pulls you. Each step takes about ten
-          minutes.
-        </p>
+        <h2>{t.home.pathsHeading}</h2>
+        <p className="section-sub">{t.home.pathsSub}</p>
         {paths.map((path) => {
           const done = path.steps.filter((s) => progress.steps[s.id]).length;
           const total = path.steps.length;
@@ -127,11 +123,11 @@ export default function Home() {
                     <div className="progress-fill" style={{ width: `${(done / total) * 100}%` }} />
                   </div>
                   <span className="progress-text">
-                    {complete ? 'Completed ✓' : `${done}/${total}`}
+                    {complete ? t.home.completed : `${done}/${total}`}
                   </span>
                 </div>
               </div>
-              <div className="path-go">{complete ? '✓' : done > 0 ? 'Continue →' : 'Begin →'}</div>
+              <div className="path-go">{complete ? '✓' : done > 0 ? t.home.continueLabel : t.home.beginLabel}</div>
             </a>
           );
         })}
@@ -144,16 +140,18 @@ export default function Home() {
             {KHATMA.arabicName}
           </div>
           <div className="path-body">
-            <h3>{KHATMA.name}</h3>
-            <p>{KHATMA.tagline}</p>
+            <h3>{khatmaText.name}</h3>
+            <p>{khatmaText.tagline}</p>
             <div className="progress-row">
               <div className="progress-bar">
                 <div className="progress-fill" style={{ width: `${(juzDone / 30) * 100}%` }} />
               </div>
-              <span className="progress-text">{juzDone === 30 ? 'Completed ✓' : `${juzDone}/30`}</span>
+              <span className="progress-text">{juzDone === 30 ? t.home.completed : `${juzDone}/30`}</span>
             </div>
           </div>
-          <div className="path-go">{juzDone === 30 ? '✓' : juzDone > 0 ? 'Continue →' : 'Begin →'}</div>
+          <div className="path-go">
+            {juzDone === 30 ? '✓' : juzDone > 0 ? t.home.continueLabel : t.home.beginLabel}
+          </div>
         </a>
       </section>
     </div>

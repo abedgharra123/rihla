@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useApp } from '../lib/context';
 
 export default function ReaderPage() {
-  const { quran, loadError } = useApp();
+  const { quran, loadError, t } = useApp();
   const [search, setSearch] = useState('');
 
   if (loadError) {
@@ -15,7 +15,7 @@ export default function ReaderPage() {
   if (!quran) {
     return (
       <div className="page">
-        <p className="loading">Loading the Qur'an…</p>
+        <p className="loading">{t.loading}</p>
       </div>
     );
   }
@@ -34,14 +34,12 @@ export default function ReaderPage() {
   return (
     <div className="page">
       <header className="reader-header">
-        <h1>The Reader</h1>
-        <p className="section-sub">
-          All 114 surahs of the Qur'an — Arabic text, transliteration, translation, and recitation.
-        </p>
+        <h1>{t.reader.title}</h1>
+        <p className="section-sub">{t.reader.subtitle}</p>
         <input
           className="search"
           type="search"
-          placeholder="Search by name or number… (e.g. Yusuf, The Opener, 55)"
+          placeholder={t.reader.searchPlaceholder}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
@@ -54,7 +52,8 @@ export default function ReaderPage() {
               <span className="surah-info">
                 <span className="surah-name">{s.transliteration}</span>
                 <span className="surah-meta">
-                  {s.translation} · {s.type} · {s.total_verses} verses
+                  {s.translation} · {s.type === 'meccan' ? t.reader.meccan : t.reader.medinan} ·{' '}
+                  {s.total_verses} {t.reader.versesWord}
                 </span>
               </span>
               <span className="surah-ar" lang="ar" dir="rtl">
@@ -64,7 +63,7 @@ export default function ReaderPage() {
           </li>
         ))}
       </ol>
-      {filtered.length === 0 && <p className="loading">No surah matches “{search}”.</p>}
+      {filtered.length === 0 && <p className="loading">{t.reader.noMatch(search)}</p>}
     </div>
   );
 }

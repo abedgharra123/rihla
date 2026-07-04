@@ -4,7 +4,7 @@ import { useAudio } from '../lib/useAudio';
 import VerseCard, { verseTrack } from '../components/VerseCard';
 
 export default function SurahPage({ id, focusAyah }: { id: number; focusAyah: number | null }) {
-  const { quran, loadError } = useApp();
+  const { quran, loadError, t } = useApp();
   const { playing, toggle, playQueue, stop } = useAudio();
 
   const surah = quran?.[id - 1];
@@ -29,7 +29,7 @@ export default function SurahPage({ id, focusAyah }: { id: number; focusAyah: nu
   if (!quran) {
     return (
       <div className="page">
-        <p className="loading">Loading the Qur'an…</p>
+        <p className="loading">{t.loading}</p>
       </div>
     );
   }
@@ -37,7 +37,7 @@ export default function SurahPage({ id, focusAyah }: { id: number; focusAyah: nu
     return (
       <div className="page">
         <p>
-          This surah does not exist. <a href="#/reader">Back to the Reader.</a>
+          <a href="#/reader">{t.surah.notFound}</a>
         </p>
       </div>
     );
@@ -48,21 +48,21 @@ export default function SurahPage({ id, focusAyah }: { id: number; focusAyah: nu
   return (
     <div className="page">
       <a className="crumb" href="#/reader">
-        ← The Reader
+        {t.surah.backToReader}
       </a>
       <header className="surah-header">
         <div className="surah-header-ar" lang="ar" dir="rtl">
           {surah.name}
         </div>
-        <h1>Sūrat {surah.transliteration}</h1>
+        <h1>
+          {t.step.surahLabel} {surah.transliteration}
+        </h1>
         <p className="section-sub">
-          {surah.translation} · {surah.type} · {surah.total_verses} verses
+          {surah.translation} · {surah.type === 'meccan' ? t.reader.meccan : t.reader.medinan} ·{' '}
+          {surah.total_verses} {t.reader.versesWord}
         </p>
-        <button
-          className="btn ghost"
-          onClick={() => (playing ? stop() : playQueue(allTracks))}
-        >
-          {playing ? '◼ Stop recitation' : '▶ Play the whole surah'}
+        <button className="btn ghost" onClick={() => (playing ? stop() : playQueue(allTracks))}>
+          {playing ? t.surah.stopRecitation : t.surah.playWhole}
         </button>
       </header>
 
@@ -86,14 +86,14 @@ export default function SurahPage({ id, focusAyah }: { id: number; focusAyah: nu
       <nav className="step-nav">
         {id > 1 ? (
           <a className="btn ghost" href={`#/surah/${id - 1}`}>
-            ← Surah {id - 1}
+            {t.surah.prev(id - 1)}
           </a>
         ) : (
           <span />
         )}
         {id < 114 ? (
           <a className="btn ghost" href={`#/surah/${id + 1}`}>
-            Surah {id + 1} →
+            {t.surah.next(id + 1)}
           </a>
         ) : (
           <span />
